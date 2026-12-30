@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>投資の基本クイズ</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111;--main:#12306f;--sun:#ffd84a;--line:#444;--ok:#dce8ff;--ng:#ffe3dc;--red:#a82410}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:24px/1.6 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}
+header{background:var(--main);color:#fff;padding:14px 18px}
+header>div,main{max-width:640px;margin:auto}
+header p{margin:0;font-weight:700;font-size:26px;line-height:1.3}
+#bar{display:flex;gap:6px;margin-top:10px}
+#bar i{flex:1;height:12px;border-radius:6px;background:#ffffff59}
+#bar i.on{background:var(--sun)}
+main{padding:24px 18px 56px}
+h1{font-size:clamp(30px,9.5vw,38px);line-height:1.3;margin:4px 0 16px}
+h2{font-size:28px;line-height:1.5;margin:0 0 22px}
+h2:focus{outline:none}
+button{font:inherit;color:inherit;width:100%;cursor:pointer;border-radius:14px;touch-action:manipulation}
+button:focus-visible,.line:focus-visible{outline:5px solid #e08a00;outline-offset:3px}
+.pick{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:3px solid var(--line);padding:12px 14px;margin-bottom:14px;min-height:76px;font-weight:700;line-height:1.45}
+.pick:disabled{color:inherit;opacity:1;cursor:default}
+.pick i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:26px;line-height:44px;text-align:center}
+.pick.right{background:var(--ok);border:5px solid var(--main)}
+.pick.right i{background:var(--main)}
+.pick.wrong{background:var(--ng);border:5px solid var(--red)}
+.pick.wrong i{background:var(--red)}
+.go{background:var(--main);color:#fff;border:0;font-weight:700;font-size:28px;min-height:84px;padding:14px;margin-top:24px;scroll-margin-bottom:20px}
+.sub{background:#fff;border:3px solid var(--line);min-height:76px;margin-top:28px;padding:10px;font-weight:700;line-height:1.4}
+#say{padding-top:6px}
+#say b{display:block;font-size:32px;line-height:1.4}
+#say b.no,.no{color:var(--red)}
+#say p,#miss p{margin:8px 0 0}
+#score{font-size:32px;font-weight:700;line-height:1.3;margin:0 0 20px}
+#score span{font-size:96px;line-height:1.1}
+#miss{margin-top:40px}
+#miss section{border-top:3px solid var(--line);padding:22px 0}
+#miss h3{font-size:24px;line-height:1.5;margin:0}
+#miss strong{display:block;margin-top:10px}
+.line{display:flex;align-items:center;justify-content:center;border-radius:14px;text-decoration:none}
+.hint{font-size:22px;margin:10px 0 0}
+#copy{margin:20px 0 0}
+#text{width:100%;font-family:inherit;font-size:20px;line-height:1.6;margin-top:14px;padding:12px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+#start{background:var(--sun);min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:24px 18px;text-align:center}
+#start>div{width:100%;max-width:480px;margin:auto}
+#start h1{font-size:clamp(48px,15vw,68px);line-height:1.2;margin:0 0 12px}
+#start svg{display:block;width:100%;max-height:30vh}
+#start p{margin:16px 0 0;font-size:26px;font-weight:700;line-height:1.5}
+#start .go{font-size:34px;min-height:92px}
+#start .sub{margin-top:18px}
+#start:not([hidden])~main{display:none}
+</style>
+</head>
+<body>
+<header id="top" hidden><div><p id="num"></p><div id="bar" aria-hidden="true"></div></div></header>
+<section id="start"><div>
+<h1>投資の<br>基本クイズ</h1>
+<svg viewBox="0 0 340 216" role="img" aria-label="積み重なったコインと、丸とばつの札"><path d="M12 190v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="48" cy="190" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M12 174v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="48" cy="174" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M92 190v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="128" cy="190" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M92 174v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="128" cy="174" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M92 158v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="128" cy="158" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M92 142v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="128" cy="142" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><path d="M92 126v14a36 12 0 0 0 72 0v-14z" fill="#b8620a"/><ellipse cx="128" cy="126" rx="36" ry="12" fill="#fff3c4" stroke="#b8620a" stroke-width="3"/><g transform="rotate(-6 220 74)"><rect x="170" y="16" width="100" height="116" rx="14" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="220" cy="74" r="29" fill="none" stroke="#a82410" stroke-width="13"/></g><g transform="rotate(7 278 144)"><rect x="228" y="86" width="100" height="116" rx="14" fill="#fff" stroke="#111" stroke-width="4"/><path d="M255 121l46 46m0-46l-46 46" stroke="#12306f" stroke-width="13" stroke-linecap="round"/></g></svg>
+<p>全部で10問です。<br>ゆっくり考えてください。</p>
+<button class="go" id="begin">はじめる</button>
+<button class="sub" id="last" hidden></button>
+</div></section>
+<main>
+<div id="quiz" hidden>
+<h2 id="q" tabindex="-1"></h2>
+<div id="picks"></div>
+<div id="say" aria-live="polite"></div>
+<button class="go" id="next" hidden></button>
+</div>
+<div id="end" hidden>
+<h1>おつかれさまでした</h1>
+<p id="score">10問のうち<br><span id="pt"></span>問 正解</p>
+<a class="go line" id="line" target="_blank" rel="noopener">結果をLINEで送る</a>
+<p class="hint">押すとLINEが開きます。送る相手を選んでください。</p>
+<button class="sub" id="copy">結果をコピーする</button>
+<textarea id="text" rows="9" readonly aria-label="結果の文章" hidden></textarea>
+<div id="miss"></div>
+<button class="sub" id="again">もう一度はじめから</button>
+</div>
+</main>
+<script>
+{
+// a: 正解の番号（0から数える）
+const Q=[
+{q:'「NISA（ニーサ）」とは、どんな制度ですか？',
+ c:['国が元本を保証してくれる制度','投資のもうけに税金がかからない制度','国が投資先を選んでくれる制度','投資で損をした分を、国がおぎなう制度'],a:1,
+ e:'ふつうは、投資のもうけに約20％の税金がかかります。NISAの口座なら、決められた金額まで税金がかかりません。元本の保証はありません。'},
+{q:'国や会社が、お金を借りるために発行するものはどれですか？',
+ c:['債券','株','投資信託','保険'],a:0,
+ e:'債券を買うと、国や会社にお金を貸すことになり、利息を受け取れます。国が出す債券を「国債」といいます。'},
+{q:'100万円を、1年で5％増える投資に入れ、もうけも入れたままにします。2年後はいくらですか？',
+ c:['105万円','110万円','110万2500円','115万円'],a:2,
+ e:'1年後は105万円。2年目は、その105万円が5％増えます。これを「複利」といいます。'},
+{q:'100万円の株が50％値下がりし、そのあと50％値上がりしました。いくらになりましたか？',
+ c:['50万円','75万円','100万円','125万円'],a:1,
+ e:'まず50万円に減り、その50％の25万円が増えるので、75万円です。元の金額には戻りません。'},
+{q:'投資信託について、正しいのはどれですか？',
+ c:['専門家が運用するので、元本は保証される','長く持てば、元本は保証される','元本を割ったら、運用会社がおぎなう','専門家が運用しても、元本を割ることがある'],a:3,
+ e:'投資信託に元本の保証はありません。専門家でも、損をすることはあります。'},
+{q:'「分散投資」に一番近いのはどれですか？',
+ c:['同じ業種の会社の株を、5社分買う','1つの会社の株を、5回に分けて買う','国内と海外の、株と債券を組み合わせる','値上がりしている株だけを、まとめて買う'],a:2,
+ e:'値動きのちがうものを組み合わせるほど、一度に大きく減るのを防ぎやすくなります。'},
+{q:'1つの銀行の普通預金（利息つき）に、3000万円を預けています。その銀行がつぶれたら、お金はどうなりますか？',
+ c:['全額が守られる','一部が守られる','利息だけが守られる','まったく守られない'],a:1,
+ e:'1つの銀行ごとに、1人1000万円とその利息までが、国の制度で守られます。'},
+{q:'ビットコインのような仮想通貨について、正しいのはどれですか？',
+ c:['価値の保証がなく、値動きが大きい','法律で、円と同じお金と決められている','発行した国が、価値を保証している','値下がりすると、発行した会社が買い戻してくれる'],a:0,
+ e:'国が価値を保証するお金ではありません。買いたい人が減れば、値段は大きく下がります。'},
+{q:'ビットコインの取引の記録は、どのように管理されていますか？',
+ c:['国の機関が、まとめて管理している','銀行が、通帳のように管理している','たくさんのコンピューターが、同じ記録を持ち合っている','売り買いした本人だけが、記録を持っている'],a:2,
+ e:'この仕組みを「ブロックチェーン」といいます。記録を書きかえにくいのが特長ですが、値段が下がらないという意味ではありません。'},
+{q:'国の登録を受けた、仮想通貨を売り買いする会社について、正しいのはどれですか？',
+ c:['国が、もうけを保証している','損をしたら、国がおぎなってくれる','値下がりしにくい仮想通貨だけを売っている','仕事に必要な手続きをすませている'],a:3,
+ e:'日本で仮想通貨を売り買いする会社には、登録が必要です。ただし、国がもうけや安全を保証するものではありません。'}
+];
+const $=i=>document.getElementById(i);
+let n=0,ans=[];
+const show=id=>{for(const x of['start','quiz','end'])$(x).hidden=x!==id;$('top').hidden=id!=='quiz';scrollTo(0,0)};
+function ask(){
+  const t=Q[n];
+  show('quiz');
+  $('num').textContent=`第${n+1}問（全${Q.length}問）`;
+  $('bar').innerHTML=Q.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');
+  $('q').textContent=t.q;$('say').textContent='';$('next').hidden=true;
+  $('picks').innerHTML=t.c.map((c,i)=>`<button class="pick"><i>${i+1}</i><span>${c}</span></button>`).join('');
+  [...$('picks').children].forEach((b,i)=>b.onclick=()=>pick(i));
+  $('q').focus({preventScroll:true});
+}
+function pick(i){
+  const t=Q[n],ok=i===t.a,bs=[...$('picks').children];
+  ans[n]=i;
+  bs.forEach(b=>b.disabled=true);
+  bs[t.a].classList.add('right');bs[t.a].firstChild.textContent='○';
+  if(!ok){bs[i].classList.add('wrong');bs[i].firstChild.textContent='×'}
+  $('say').innerHTML=`<b class="${ok?'':'no'}">${ok?'正解です':'残念、ちがいます'}</b><p>${t.e}</p>`;
+  $('next').textContent=n<Q.length-1?'次の問題へ':'結果を見る';
+  $('next').hidden=false;
+  $('next').scrollIntoView({block:'end'});
+}
+// 結果はこの端末のブラウザに残す（使えない環境では残らないだけ）
+const KEY='quiz-results-8';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
+const save=l=>{try{localStorage.setItem(KEY,JSON.stringify(l))}catch{}};
+let log=load();
+const when=r=>{const d=new Date(r.at);return `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}時${String(d.getMinutes()).padStart(2,'0')}分`};
+const points=r=>Q.filter((t,i)=>r.ans[i]===t.a).length;
+const report=(r,k)=>`投資の基本クイズの結果\n${when(r)}（${k}回目）\n${Q.length}問のうち${points(r)}問 正解\n\n`+
+  Q.map((t,i)=>`第${i+1}問 ${r.ans[i]===t.a?'○':'×'} ${t.c[r.ans[i]]}`+(r.ans[i]===t.a?'':`（正解：${t.c[t.a]}）`)).join('\n');
+function result(k){
+  const r=log[k-1],m=report(r,k);
+  $('pt').textContent=points(r);
+  $('line').href='https://line.me/R/share?text='+encodeURIComponent(m);
+  $('text').value=m;$('text').hidden=true;$('copy').textContent='結果をコピーする';
+  $('miss').innerHTML='<h2>答えと解説</h2>'+Q.map((t,i)=>{const y=r.ans[i],ok=y===t.a;
+    return `<section><h3>第${i+1}問　${t.q}</h3><strong class="${ok?'':'no'}">${ok?'○':'×'} あなたの答え：${t.c[y]}</strong>${ok?'':`<strong>正解：${t.c[t.a]}</strong>`}<p>${t.e}</p></section>`}).join('');
+  show('end');
+}
+function finish(){log.push({at:Date.now(),ans});save(log);result(log.length)}
+if(log.length){$('last').hidden=false;$('last').textContent="前回の結果を見る"}
+$('last').onclick=()=>result(log.length);
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='コピーしました'}
+  catch{$('text').hidden=false;$('text').focus();$('text').select();$('copy').textContent='下の文章を長押ししてコピーしてください'}
+};
+$('begin').onclick=$('again').onclick=()=>{n=0;ans=[];ask()};
+$('next').onclick=()=>{n++;n<Q.length?ask():finish()};
+}
+</script>
+</body>
+</html>
